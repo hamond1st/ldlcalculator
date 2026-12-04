@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f37021">
+<meta name="description" content="鄭煒達診所鄭堪弘醫師提供的膽固醇與心血管風險初步衛教評估工具。">
+<title>我的膽固醇健康評估｜鄭煒達診所</title>
+<style>
+:root{--orange:#ed6b22;--orange-dark:#b94b13;--peach:#fff3e9;--ink:#263238;--muted:#647078;--line:#eadfd7;--bg:#fbf8f5;--green:#176b45;--green-bg:#eaf6ef;--red:#a9342b;--red-bg:#fff0ed;--blue:#285c7a;--blue-bg:#edf5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,#f58a42,#d95716);color:white;padding:32px 18px 48px;text-align:center}
+.brand{font-size:.88rem;font-weight:700;letter-spacing:.04em;opacity:.96}
+h1{font-size:clamp(1.55rem,5vw,2.15rem);line-height:1.3;margin:12px auto 10px;max-width:720px}
+header p{max-width:620px;margin:0 auto;font-size:.96rem;opacity:.97}
+.wrap{max-width:760px;margin:-24px auto 0;padding:0 15px 36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 16px;box-shadow:0 5px 20px rgba(85,54,35,.045)}
+.intro{font-size:.95rem;color:#49545a}
+.progress{display:flex;gap:6px;margin:0 0 16px}
+.progress span{height:5px;border-radius:99px;background:#f2dfd2;flex:1}
+.progress span.active{background:var(--orange)}
+.stephead{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;flex:none}
+h2{font-size:1.13rem;margin:0;color:#8d3e16}
+.help{color:var(--muted);font-size:.88rem;margin:-5px 0 14px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;min-height:52px}
+.option.full{grid-column:1/-1}
+.option:hover{border-color:#ef9c68;background:#fffaf6}
+.option input{accent-color:var(--orange);width:18px;height:18px;margin:3px 0 0;flex:none}
+.option span{font-size:.94rem}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.field{display:block;font-weight:650;font-size:.92rem}
+input[type=number],select{display:block;width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #f3702230;border-color:var(--orange)}
+.actions{display:flex;gap:10px;margin-top:18px}
+button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:750;cursor:pointer}
+.primary{background:var(--orange);color:white;flex:1;box-shadow:0 4px 12px #ed6b2230}
+.secondary{background:#f4eee9;color:#59483e}
+button:focus-visible{outline:3px solid #263238;outline-offset:2px}
+.small{font-size:.82rem;color:var(--muted)}
+.error-msg{font-size:.85rem;color:var(--red);margin:6px 0 0;font-weight:600}
+.result{display:none;border-top:5px solid var(--orange)}
+.result.show{display:block}
+.result h2{font-size:1.3rem}
+.result-tag{display:inline-block;border-radius:99px;padding:5px 11px;background:var(--peach);color:var(--orange-dark);font-size:.88rem;font-weight:800;margin:10px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.metric{padding:14px;border-radius:13px;background:#fff6ef;border:1px solid #f2dfd2}
+.metric small{display:block;color:var(--muted);font-size:.82rem}
+.metric strong{display:block;color:#9b4317;font-size:1.3rem;margin-top:2px}
+.callout{padding:14px;border-radius:12px;margin:12px 0;background:var(--blue-bg);color:#244b62;font-size:.92rem}
+.callout.warn{background:#fff5e8;color:#80501e}
+.callout.good{background:var(--green-bg);color:var(--green)}
+.callout.danger{background:var(--red-bg);color:var(--red)}
+.result ul{padding-left:1.2rem;margin:8px 0}
+.result li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.disclaimer{font-size:.84rem;color:#5c666b}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:8px 12px 28px}
+a{color:#a54819}
+.hidden{display:none!important}
+@media(max-width:560px){.options,.fieldgrid,.metrics{grid-template-columns:1fr}.card{padding:18px}.actions{flex-direction:column}.actions button{width:100%}}
+@media print{body{background:white}.wrap{margin:0;max-width:none}.card{box-shadow:none;break-inside:avoid}header{background:#fff;color:#222;padding:15px}.actions,.progress{display:none!important}.result{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">鄭煒達診所｜鄭堪弘醫師</div>
+  <h1>我的膽固醇健康評估</h1>
+  <p>不只看膽固醇數字，也要了解自己的心血管風險。花一點時間，認識適合自己的 LDL-C 控制目標。</p>
+</header>
+<main class="wrap">
+  <section class="card">
+    <p class="intro"><strong>使用方式：</strong>依照您的健康狀況勾選，並輸入最近一次抽血的 LDL-C 數值。本工具提供初步衛教參考，不會取代醫師診斷或健保資格審核。</p>
+    <div class="progress" aria-hidden="true"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+  </section>
+
+  <!-- 第 1 大項：簡化為 3 個主要心血管疾病選項 + 1 個極高風險條件選項 -->
+  <section class="card">
+    <div class="stephead"><span class="num">1</span><h2>您是否曾有心血管疾病？</h2></div>
+    <p class="help">請依醫師曾告知的診斷或檢查結果勾選；若不確定，可先留白並詢問醫師。</p>
+    <div class="options">
+      <label class="option"><input type="checkbox" id="cad"><span>心臟血管疾病（曾心肌梗塞、急性冠心症、心導管支架或繞道手術）</span></label>
+      <label class="option"><input type="checkbox" id="stroke"><span>腦血管疾病（曾有動脈硬化相關之缺血性腦中風／短暫性腦缺血）</span></label>
+      <label class="option"><input type="checkbox" id="pad"><span>周邊動脈疾病（PAD）或影像檢查顯示血管狹窄 ≥50%</span></label>
+    </div>
+    <hr>
+    <p class="help"><strong>以下情況可能屬於極高風險：</strong>已確診冠心病，且合併特定高風險條件。</p>
+    <div class="options">
+      <label class="option full"><input type="checkbox" id="extreme"><span>已確診冠心病，且符合下列任一項：一年內曾心肌梗塞、兩次（含）以上心肌梗塞、多支冠狀動脈阻塞、急性冠心症合併糖尿病，或合併周邊動脈疾病／頸動脈狹窄</span></label>
+    </div>
+  </section>
+
+  <!-- 第 2 大項：只保留糖尿病與慢性腎臟病 -->
+  <section class="card">
+    <div class="stephead"><span class="num">2</span><h2>您是否有其他重要健康狀況？</h2></div>
+    <div class="options">
+      <label class="option"><input type="checkbox" id="diabetes"><span>糖尿病</span></label>
+      <label class="option"><input type="checkbox" id="ckd"><span>慢性腎臟病（醫師診斷，持續至少 3 個月）</span></label>
+    </div>
+    <p class="help" style="margin-top:12px">若 LDL-C ≥190 mg/dL，依新版規定亦屬高風險評估條件。</p>
+  </section>
+
+  <!-- 第 3 大項：心血管危險因子（原封不動保留） -->
+  <section class="card">
+    <div class="stephead"><span class="num">3</span><h2>您的心血管危險因子</h2></div>
+    <p class="help">若沒有第 1、2 步的疾病或高風險條件，再依下列項目計算傳統危險因子。請勾選符合的項目。</p>
+    <div class="fieldgrid" style="margin-bottom:12px">
+      <label class="field">生理性別
+        <select id="sex"><option value="">請選擇</option><option value="male">男性</option><option value="female">女性</option></select>
+      </label>
+      <label class="field">年齡（歲）
+        <input id="age" type="number" min="18" max="120" placeholder="例如：52" inputmode="numeric">
+      </label>
+    </div>
+    <div class="options">
+      <label class="option"><input type="checkbox" id="hypertension"><span>有高血壓，或正在服用降血壓藥</span></label>
+      <label class="option"><input type="checkbox" id="family"><span>早發性冠心病家族史（男性 ≤55 歲、女性 ≤65 歲）</span></label>
+      <label class="option"><input type="checkbox" id="smoking"><span>目前有吸菸習慣</span></label>
+      <label class="option"><input type="checkbox" id="metabolic"><span>醫師診斷代謝症候群</span></label>
+    </div>
+    <div class="fieldgrid" style="margin-top:12px">
+      <label class="field">HDL-C（高密度膽固醇，mg/dL）
+        <input id="hdl" type="number" min="0" max="200" placeholder="例如：48" inputmode="decimal">
+      </label>
+      <div class="small" style="align-self:end">HDL-C 偏低：男性低於 40、女性低於 50 mg/dL，算 1 項危險因子。</div>
+    </div>
+    <p class="small" style="margin-top:10px">年齡危險因子：男性 ≥45 歲、女性 ≥55 歲。若性別或年齡未填，系統不會自行推定。</p>
+  </section>
+
+  <!-- 第 4 大項：抽血數值輸入與操作按鈕（原封不動保留） -->
+  <section class="card">
+    <div class="stephead"><span class="num">4</span><h2>輸入最近一次抽血數值</h2></div>
+    <label class="field">低密度膽固醇 LDL-C（mg/dL）*
+      <input id="ldl" type="number" min="1" max="1000" placeholder="例如：135" inputmode="decimal" required>
+    </label>
+    <p id="ldlError" class="error-msg hidden" role="alert">請輸入有效的 LDL-C 數值（1 至 1000 mg/dL）。</p>
+    <p class="small" style="margin-top:8px">請輸入檢驗報告上的 LDL-C 數值。若目前正在服用降血脂藥，請輸入治療中的數值，並告知醫師用藥情況。</p>
+    <div class="actions">
+      <button class="primary" id="evaluate">查看我的評估結果</button>
+      <button class="secondary" id="reset" type="button">清除並重新填寫</button>
+    </div>
+  </section>
+
+  <!-- 評估結果區塊（原封不動保留） -->
+  <section class="card result" id="result" aria-live="polite">
+    <h2>您的初步評估結果</h2>
+    <div class="result-tag" id="riskTag"></div>
+    <p id="summary"></p>
+    <div class="metrics">
+      <div class="metric"><small>建議 LDL-C 控制目標</small><strong id="target"></strong></div>
+      <div class="metric"><small>健保起始藥物治療血脂門檻</small><strong id="threshold"></strong></div>
+    </div>
+    <div id="eligibility" class="callout"></div>
+    <div class="callout">
+      <strong>接下來可以怎麼做？</strong>
+      <ul id="nextSteps"></ul>
+    </div>
+    <p class="disclaimer" id="classificationNote"></p>
+    <div class="actions">
+      <button class="primary" id="print">列印／儲存評估結果</button>
+      <button class="secondary" id="again">重新評估</button>
+    </div>
+  </section>
+
+  <!-- 重要提醒區塊（原封不動保留） -->
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-bottom:8px">重要提醒</h2>
+    <p class="disclaimer">本工具依健保署 115 年 9 月 1 日生效之降膽固醇藥物給付規定及風險分級資訊，提供民眾初步衛教。風險分級仍須考量完整病史、檢查報告、共病、既往治療與醫師判斷；本結果不等同健保核准、處方或個人化醫療建議。請勿依本工具自行開始、停用或調整藥物。</p>
+    <p class="disclaimer" style="margin-top:8px">本頁面不會將您輸入的資料傳送至診所或其他伺服器；資料僅在目前瀏覽器頁面中暫時計算。關閉或重新整理頁面後，請重新輸入。</p>
+    <p class="disclaimer" style="margin-top:8px">參考：<a href="https://www.nhi.gov.tw/ch/dl-55676-3f0c34a22fda48cb95db47b4807637ab-1.pdf" target="_blank" rel="noopener">衛生福利部中央健康保險署－全民健康保險降膽固醇藥物給付規定表一（115/9/1）</a></p>
+  </section>
+</main>
+<footer>
+  <strong>鄭煒達診所｜鄭堪弘醫師</strong><br>
+  過敏氣喘免疫專科｜本工具僅供健康教育與初步參考
+</footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const checked = id => $(id).checked;
+  const getNum = id => {
+    const v = $(id).value.trim();
+    return v === '' ? null : Number(v);
+  };
+
+  // 當使用者重新輸入 LDL-C 時隱藏錯誤提示
+  $('ldl').addEventListener('input', () => {
+    $('ldlError').classList.add('hidden');
+  });
+
+  function evaluate() {
+    const ldl = getNum('ldl');
+    if (!Number.isFinite(ldl) || ldl <= 0 || ldl > 1000) {
+      $('ldlError').classList.remove('hidden');
+      $('ldl').focus();
+      return;
+    }
+    $('ldlError').classList.add('hidden');
+
+    const sex = $('sex').value;
+    const age = getNum('age');
+    const hdl = getNum('hdl');
+
+    // 更新後的第 1 與第 2 大項風險判斷邏輯
+    const extreme = checked('extreme');
+    const anyASCVD = ['cad', 'stroke', 'pad'].some(checked) || extreme;
+    const highCondition = checked('diabetes') || checked('ckd') || ldl >= 190;
+
+    let risk, target, threshold, note, steps = [];
+    let riskFactors = 0;
+    if (checked('hypertension')) riskFactors++;
+    if (checked('family')) riskFactors++;
+    if (checked('smoking')) riskFactors++;
+    if (checked('metabolic')) riskFactors++;
+    if (sex && age !== null && ((sex === 'male' && age >= 45) || (sex === 'female' && age >= 55))) riskFactors++;
+    if (sex && hdl !== null && ((sex === 'male' && hdl < 40) || (sex === 'female' && hdl < 50))) riskFactors++;
+
+    if (anyASCVD) {
+      if (extreme) {
+        risk = '極高風險';
+        target = '<55 mg/dL';
+        threshold = '≥55 mg/dL';
+        note = '您勾選了動脈硬化心血管疾病及至少一項可能符合極高風險的條件。極高風險定義有特定疾病組合要求，請由醫師核對診斷與病歷。';
+      } else {
+        risk = '非常高風險';
+        target = '<70 mg/dL';
+        threshold = '≥70 mg/dL';
+        note = '您勾選了已確診或影像證實的動脈硬化心血管疾病相關項目。實際分級須確認診斷是否符合健保署定義。';
+      }
+    } else if (highCondition) {
+      risk = '高風險';
+      target = '<100 mg/dL';
+      threshold = '≥100 mg/dL';
+      note = '糖尿病、符合定義的慢性腎臟病或 LDL-C ≥190 mg/dL，均可能符合高風險條件。慢性腎臟病須由醫師確認 eGFR／UACR 與持續時間。';
+    } else if (riskFactors >= 2) {
+      risk = '中風險';
+      target = '<115 mg/dL';
+      threshold = '≥115 mg/dL';
+      note = `依您填寫的資料，初步計得 ${riskFactors} 項傳統心血管危險因子。`;
+    } else if (riskFactors === 1) {
+      risk = '低風險';
+      target = '<130 mg/dL';
+      threshold = '≥130 mg/dL';
+      note = '依您填寫的資料，初步計得 1 項傳統心血管危險因子。';
+    } else {
+      risk = '0 項危險因子';
+      target = '<160 mg/dL';
+      threshold = '≥160 mg/dL';
+      note = '依您填寫的資料，目前未計得傳統心血管危險因子。若有未填寫或不確定的病史，分級可能不同。';
+    }
+
+    const aboveTarget = ldl >= Number(target.replace(/[^\d]/g,''));
+    const aboveThreshold = ldl >= Number(threshold.replace(/[^\d]/g,''));
+    $('riskTag').textContent = risk;
+    $('target').textContent = target;
+    $('threshold').textContent = threshold;
+    $('summary').textContent = `您輸入的 LDL-C 為 ${ldl} mg/dL。依目前填寫資料，初步屬於「${risk}」，建議與醫師討論個人化血脂控制策略。`;
+    const elig = $('eligibility');
+    if (aboveThreshold) {
+      elig.className = 'callout warn';
+      elig.innerHTML = `<strong>您的 LDL-C 已達該風險級別的健保起始藥物治療血脂門檻。</strong><br>這代表可進一步由醫師評估是否符合相關給付條件，並非保證核准或代表一定需要用藥。`;
+    } else {
+      elig.className = 'callout good';
+      elig.innerHTML = `<strong>目前 LDL-C 尚未達該風險級別的健保起始藥物治療血脂門檻。</strong><br>仍應依整體心血管風險、既往用藥與醫師評估決定追蹤及治療方式。`;
+    }
+    if (aboveTarget) {
+      steps.push('目前 LDL-C 高於此風險級別的建議控制目標，建議攜帶抽血報告與用藥清單回診討論。');
+    } else {
+      steps.push('目前 LDL-C 已低於此風險級別的目標值；若正在服藥，請依醫囑持續治療，不要自行停藥。');
+    }
+    steps.push('可與醫師討論完整血脂檢查、血壓、血糖、腎功能及其他風險增強因子。');
+    steps.push('均衡飲食、減少飽和脂肪與反式脂肪、規律運動、戒菸，並維持健康體重。');
+    $('nextSteps').replaceChildren(...steps.map(s => {const li=document.createElement('li');li.textContent=s;return li;}));
+    $('classificationNote').textContent = note + ' 風險因子若有未填、未知或定義不符，結果可能改變。';
+    $('result').classList.add('show');
+    $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  $('evaluate').addEventListener('click', evaluate);
+  $('reset').addEventListener('click', () => {
+    document.querySelectorAll('input').forEach(el => { if(el.type==='checkbox') el.checked=false; else el.value=''; });
+    $('sex').value='';
+    $('ldlError').classList.add('hidden');
+    $('result').classList.remove('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('again').addEventListener('click', () => {
+    $('result').classList.remove('show');
+    $('ldl').focus();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('print').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>
